@@ -1,45 +1,75 @@
-<svg width="700" height="560" viewBox="0 0 700 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand-drawn-style engineering capabilities radar with a technology emoji at each vertex: Python at Backend and APIs and at Systems integration, Docker at DevOps and CI/CD, SQL/Oracle at Databases, Shell/Fish at Automation and tooling, and React at Frontend. Rust emojis mark its current progress on three axes: near the second ring on Backend and APIs, close to the center on Systems integration, and near the third ring on Automation and tooling — reflecting the shipped dev-cli project">
+<svg width="780" height="590" viewBox="0 0 780 590" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand-drawn-style engineering capabilities radar as of Dec 2026 with six axes: Backend and APIs (Python outer, Rust advancing), Systems integration (Python outer, Rust advancing), DevOps and CI/CD (Docker), Databases and Oracle (Oracle/SQL outer, Blood advancing), Systems and native (Rust outer, Blood close behind), and AI agent engineering (Agents/MCP).">
 
-  <text x="24" y="34" font-family="'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Comic Sans MS', cursive" font-size="15" fill="#666666" transform="rotate(-1 24 34)">Progress tracker — technology per capability</text>
+  <text x="26" y="34" font-family="'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Comic Sans MS', cursive" font-size="15" fill="#7d8590" transform="rotate(-0.8 26 34)">Capabilities &amp; active stack — Dec 2026</text>
 
+  <!-- 5 concentric hand-drawn hexagonal rings around (390, 295) -->
   <g fill="none" stroke="#8a8a8a" stroke-width="1.3">
-    <path d="M 349.4,262.9 Q 365.7,271.5 381.7,280.6 Q 380.0,299.1 381.3,317.6 Q 365.8,328.2 348.6,336.0 Q 332.4,328.0 317.3,317.8 Q 318.0,299.2 317.4,280.7 Q 334.4,273.5 349.4,262.9"/>
-    <path d="M 350.2,227.7 Q 381.8,245.6 413.9,262.5 Q 414.3,298.9 413.5,335.3 Q 381.1,352.9 348.9,370.8 Q 317.0,355.6 287.0,337.0 Q 284.9,300.6 286.6,264.3 Q 317.8,244.8 350.2,227.7"/>
-    <path d="M 350.6,191.8 Q 396.2,219.9 442.9,246.3 Q 444.1,299.8 443.4,353.4 Q 396.1,379.2 350.9,408.6 Q 302.5,382.9 255.7,354.2 Q 255.7,300.7 256.5,247.2 Q 304.1,220.5 350.6,191.8"/>
-    <path d="M 348.9,156.0 Q 410.3,193.5 473.2,228.5 Q 472.4,300.4 475.6,372.2 Q 413.4,407.9 351.2,443.4 Q 288.9,407.2 225.9,372.3 Q 223.8,300.1 225.5,227.9 Q 287.7,192.7 348.9,156.0"/>
-    <path d="M 350.5,121.6 Q 429.5,164.0 506.9,209.3 Q 507.3,299.9 505.5,390.5 Q 427.2,435.6 348.5,479.9 Q 271.6,432.9 193.1,388.8 Q 191.0,299.8 192.7,210.9 Q 271.5,166.0 350.5,121.6"/>
+    <path d="M 389.4,257.9 Q 405.7,266.5 421.7,275.6 Q 420.0,294.1 421.3,312.6 Q 405.8,323.2 388.6,331.0 Q 372.4,323.0 357.3,312.8 Q 358.0,294.2 357.4,275.7 Q 374.4,268.5 389.4,257.9"/>
+    <path d="M 390.2,222.7 Q 421.8,240.6 453.9,257.5 Q 454.3,293.9 453.5,330.3 Q 421.1,347.9 388.9,365.8 Q 357.0,350.6 327.0,332.0 Q 324.9,295.6 326.6,259.3 Q 357.8,239.8 390.2,222.7"/>
+    <path d="M 390.6,186.8 Q 436.2,214.9 482.9,241.3 Q 484.1,294.8 483.4,348.4 Q 436.1,374.2 390.9,403.6 Q 342.5,377.9 295.7,349.2 Q 295.7,295.7 296.5,242.2 Q 344.1,215.5 390.6,186.8"/>
+    <path d="M 388.9,151.0 Q 450.3,188.5 513.2,223.5 Q 512.4,295.4 515.6,367.2 Q 453.4,402.9 391.2,438.4 Q 328.9,402.2 265.9,367.3 Q 263.8,295.1 265.5,222.9 Q 327.7,187.7 388.9,151.0"/>
+    <path d="M 390.5,116.6 Q 469.5,159.0 546.9,204.3 Q 547.3,294.9 545.5,385.5 Q 467.2,430.6 388.5,474.9 Q 311.6,427.9 233.1,383.8 Q 231.0,294.8 232.7,205.9 Q 311.5,161.0 390.5,116.6"/>
   </g>
 
+  <!-- 6 radial axes -->
   <g fill="none" stroke="#8a8a8a" stroke-width="1.3">
-    <path d="M 350.1,300.9 Q 349.6,210.9 350.8,120.9"/>
-    <path d="M 349.8,299.7 Q 427.6,254.2 506.8,211.1"/>
-    <path d="M 349.2,299.4 Q 427.1,345.0 505.2,390.0"/>
-    <path d="M 349.4,298.8 Q 349.4,389.2 349.8,479.7"/>
-    <path d="M 351.1,300.5 Q 272.3,344.8 194.2,390.3"/>
-    <path d="M 348.9,301.0 Q 272.5,254.9 194.8,210.9"/>
+    <path d="M 390.1,295.9 Q 389.6,205.9 390.8,115.9"/>
+    <path d="M 389.8,294.7 Q 467.6,249.2 546.8,206.1"/>
+    <path d="M 389.2,294.4 Q 467.1,340.0 545.2,385.0"/>
+    <path d="M 389.4,293.8 Q 389.4,384.2 389.8,474.7"/>
+    <path d="M 391.1,295.5 Q 312.3,339.8 234.2,385.3"/>
+    <path d="M 388.9,296.0 Q 312.5,249.9 234.8,205.9"/>
   </g>
 
-  <path d="M 349.7,137.7 Q 420.6,176.5 489.0,219.4 Q 474.2,290.7 457.7,361.6 Q 404.8,395.7 349.1,424.9 Q 303.9,387.0 256.0,352.6 Q 263.9,303.3 270.5,253.9 Q 308.3,194.6 349.7,137.7"
+  <!-- Capability envelope polygon:
+       Top (Backend & APIs): r=164 -> (390, 131)
+       Top-Right (Systems integration): r=166 -> (533.8, 212)
+       Bottom-Right (DevOps & CI/CD): r=140 -> (511.2, 365)
+       Bottom (Databases & Oracle): r=156 -> (390, 451)
+       Bottom-Left (Systems & native): r=152 -> (258.4, 371)
+       Top-Left (AI agent engineering): r=144 -> (265.3, 223)
+  -->
+  <path d="M 390.0,131.0 Q 463.5,170.2 533.8,212.0 Q 524.0,289.2 511.2,365.0 Q 451.8,409.5 390.0,451.0 Q 323.1,412.4 258.4,371.0 Q 260.4,296.8 265.3,223.0 Q 326.8,175.4 390.0,131.0"
         fill="#2a78d6" fill-opacity="0.16" stroke="#2a78d6" stroke-width="2.4" stroke-linejoin="round"/>
 
-  <g font-family="'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Comic Sans MS', cursive" font-size="14" fill="#666666">
-    <text x="350.0" y="88.0" text-anchor="middle" transform="rotate(-1 350.0 88.0)">Backend &amp; APIs</text>
-    <text x="530.1" y="196.0" text-anchor="start" transform="rotate(1 530.1 196.0)">Systems integration</text>
-    <text x="530.1" y="404.0" text-anchor="start" transform="rotate(-1.5 530.1 404.0)">DevOps &amp; CI/CD</text>
-    <text x="350.0" y="520.0" text-anchor="middle" transform="rotate(1 350.0 520.0)">Databases</text>
-    <text x="169.9" y="404.0" text-anchor="end" transform="rotate(1.5 169.9 404.0)">Automation &amp; tooling</text>
-    <text x="169.9" y="196.0" text-anchor="end" transform="rotate(-1 169.9 196.0)">Frontend</text>
+  <!-- Axis labels -->
+  <g font-family="'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Comic Sans MS', cursive" font-size="14" fill="#7d8590">
+    <text x="390.0" y="84.0" text-anchor="middle" transform="rotate(-0.8 390.0 84.0)">Backend &amp; APIs</text>
+    <text x="568.0" y="192.0" text-anchor="start" transform="rotate(0.8 568.0 192.0)">Systems integration</text>
+    <text x="568.0" y="400.0" text-anchor="start" transform="rotate(-1.2 568.0 400.0)">DevOps &amp; CI/CD</text>
+    <text x="390.0" y="514.0" text-anchor="middle" transform="rotate(0.8 390.0 514.0)">Databases &amp; Oracle</text>
+    <text x="212.0" y="400.0" text-anchor="end" transform="rotate(1.2 212.0 400.0)">Systems &amp; native</text>
+    <text x="212.0" y="192.0" text-anchor="end" transform="rotate(-0.8 212.0 192.0)">AI agent engineering</text>
   </g>
 
+  <!-- Primary technology markers on vertices -->
   <g font-size="22" text-anchor="middle" dominant-baseline="central">
-    <text x="350.0" y="138.0">🐍</text>
-    <text x="490.3" y="219.0">🐍</text>
-    <text x="459.1" y="363.0">🐳</text>
-    <text x="350.0" y="426.0">🗄️</text>
-    <text x="256.5" y="354.0">🐚</text>
-    <text x="272.1" y="255.0">⚛️</text>
-    <text x="350.0" y="228.0">🦀</text>
-    <text x="365.6" y="291.0" font-size="18">🦀</text>
-    <text x="250.1" y="332.4" font-size="19">🦀</text>
+    <!-- Backend & APIs: Python (r=164) -->
+    <text x="390.0" y="131.0">🐍</text>
+    <!-- Systems integration: Python (r=166) -->
+    <text x="533.8" y="212.0">🐍</text>
+    <!-- DevOps & CI/CD: Docker (r=140) -->
+    <text x="511.2" y="365.0">🐳</text>
+    <!-- Databases & Oracle: Oracle/SQL (r=156) -->
+    <text x="390.0" y="451.0">🗄️</text>
+    <!-- Systems & native: Rust (r=152) -->
+    <text x="258.4" y="371.0">🦀</text>
+    <!-- AI agent engineering: Agents/MCP (r=144) -->
+    <text x="265.3" y="223.0">🤖</text>
   </g>
+
+  <!-- Secondary / advancing stack markers -->
+  <g font-size="19" text-anchor="middle" dominant-baseline="central">
+    <!-- Backend & APIs: Rust (r=112 -> 390, 183) -->
+    <text x="390.0" y="183.0">🦀</text>
+    <!-- Systems integration: Rust (r=92 -> 469.7, 249) -->
+    <text x="469.7" y="249.0">🦀</text>
+    <!-- Databases & Oracle: Blood / ODPI-C (r=108 -> 390, 403) -->
+    <text x="390.0" y="403.0">🩸</text>
+    <!-- Systems & native: Blood (r=108 -> 296.5, 349) -->
+    <text x="296.5" y="349.0">🩸</text>
+  </g>
+
+  <!-- Legend -->
+  <text x="390" y="564" text-anchor="middle" font-family="'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Comic Sans MS', cursive" font-size="13" fill="#7d8590">🐍 Python   ·   🦀 Rust   ·   🩸 Blood   ·   🗄️ Oracle / SQL   ·   🐳 Docker / CI   ·   🤖 Agents / MCP</text>
 </svg>

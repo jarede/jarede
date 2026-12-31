@@ -1,65 +1,57 @@
-# 👋 Hi, I'm Jarede Silva
+# Jarede Silva
 
-Software engineer focused on **backend, systems integration, and automation** — building everything from middleware that talks to on-premise ERPs to command-line tools for my own workflow.
+Systems and backend engineer with 20+ years shipping production software — building native database drivers and tooling in **Blood** and **Rust**, multi-harness **AI coding-agent** workflows, and enterprise integration platforms.
 
-## 📊 Skills overview
+## Now (Dec 2026)
 
-Engineering capability stays constant across tools; technology depth doesn't. Each axis is a tech-agnostic capability; the emoji marks which technology currently drives it, and how far along it is — a chart I'll keep updating as it evolves.
+- **Native Oracle driver for Blood** — building [`blood-odpi`](https://github.com/jarede/blood-odpi) (ODPI-C + thin C11 shim) with session pooling, full Oracle type coverage, effect-based telemetry, offline fake-ODPI-C tests, and reproducible benchmarks.
+- **Blood compiler & stdlib QA** — active community contributor to [`anomalyco/blood`](https://github.com/anomalyco/blood) with 30+ minimal reproductions and open compiler diagnostics/caching issues ([`#11892`](https://github.com/anomalyco/blood/issues/11892), [`#13414`](https://github.com/anomalyco/blood/issues/13414)).
+- **AI agent harnesses** — maintaining [`jstack`](https://github.com/jarede/jstack), a portable suite of skills, playbooks, multi-model routing, and formal-verification workflows (`TLA+` / `Lean 4`) for Claude Code, OpenCode, and Antigravity.
+- **Minimalist Rust tooling** — shipping cross-platform CLIs ([`dev-cli`](https://github.com/jarede/dev-cli)) and low-level terminal UIs ([`mini-tui`](https://github.com/jarede/mini-tui)).
 
-![Hand-drawn-style engineering capabilities radar with a technology emoji at each vertex: Python at Backend and APIs and at Systems integration, Docker at DevOps and CI/CD, SQL/Oracle at Databases, Shell/Fish at Automation and tooling, and React at Frontend. Rust emojis mark its current progress on three axes: near the second ring on Backend and APIs, close to the center on Systems integration, and near the third ring on Automation and tooling — reflecting the shipped dev-cli project](assets/skills-progress-full.svg)
+## Selected Open-Source Work
 
-## 🕰️ Timeline
+| Project | What it is | Highlights |
+|---|---|---|
+| **[`blood-odpi`](https://github.com/jarede/blood-odpi)** | Native Oracle client for the [Blood](https://github.com/anomalyco/blood) language via ODPI-C | **1.29× faster** wall time, **3.42× less CPU**, **2.65× less peak memory**, and **557 KB binary** vs. 32 MB `python-oracledb` thick venv; effect-based `OracleObserver`, offline test suite |
+| **[`mini-tui`](https://github.com/jarede/mini-tui)** | Minimal POSIX terminal UI in Rust | **1 dependency (`libc`)**, raw mode, scrollback redraw, Vim normal mode, `/run` SGR sidebar, **~1.7 ms** startup, **71 PTY screen-comparison tests** + fuzzer |
+| **[`jstack`](https://github.com/jarede/jstack)** | Agent skills, playbooks & multi-model harness | **30+ skills**, **24 principles**, **23 playbooks**, Orca plugin, multi-model review panels, and `TLA+`/`Lean 4` statechart checks for Claude Code, OpenCode & Antigravity |
+| **[`dev-cli`](https://github.com/jarede/dev-cli)** | Cross-platform Rust (`edition 2024`) ops & dev CLI | Automated macOS/Linux/Windows releases, self-hosted Homebrew tap & Scoop bucket, live Docker log TUI/web portal, AI token/cost stats, and multi-host `panorama` snapshots |
 
-☕ **2004** — Developed Java applications for task automation; evolved into commercial desktop projects using Swing  <br>
-🐍 **2006** — Started developing web services using Python  <br>
-🐙 **2011** — Joined GitHub  <br>
-📦 **2013** — Shipped a demand-forecasting and replenishment system for retail stores and warehouses  <br>
-🐳 **2014** — Adopted Docker and self-hosted GitLab (Community Edition)  <br>
-📊 **2015** — Shipped a BI reporting system for a distribution center and a public-facing supplier delivery-scheduling portal (BPM/workflow) — both still running in production today  <br>
-🛒 **2016** — Shipped order integration between an ERP and an e-commerce marketplace — still running in production today  <br>
-🤖 **2017** — Shipped ML-driven forecasting (supervised linear regression) for the replenishment system, rolled out company-wide across all stores and warehouses  <br>
-🔀 **2019** — Shipped a middleware orchestrating pricing, commercial agreements, and logistics data between an ERP, supply-chain systems, and store-floor systems — still running in production today  <br>
-🦀 **2020** — Started learning Rust  <br>
-💬 **2026 (Apr)** — Started using AI coding agents day-to-day: Claude Code, Copilot CLI, OpenCode  <br>
-⚙️ **2026** — Shipped my first Rust CLI  <br>
+## Capabilities & Active Stack
 
-## 🧰 Languages & Stacks
+Each axis is a tool-agnostic engineering capability; the outer marker shows the primary stack driving it today, and inner markers track active expansion in Rust and Blood.
 
-🐍 **Python** — my main language: FastAPI, Flask, Pydantic, Pandas, oracledb, ldap3, pytest (incl. BDD with `pytest-bdd`)  <br>
-🦀 **Rust** — Axum (web), Clap (CLI), Tokio, rusqlite, deep-dive learning projects (`edition 2024`)  <br>
-🐚 **Shell / Fish** — environment automation, lint/test watchers with `entr`  <br>
-🍎 **Swift** — macOS utility apps (menu bar, Cocoa/AppKit)  <br>
-🗄️ **SQL / PL-SQL** — Oracle (analytical queries, `DBMS_SCHEDULER`, RAC lock monitoring)  <br>
-🎨 **Frontend** — React, TypeScript, Vite, Bun, Tailwind CSS, Bootstrap, server-rendered UIs with Jinja2  <br>
+![Hand-drawn-style engineering capabilities radar as of Dec 2026 with six axes: Backend and APIs (Python outer, Rust advancing), Systems integration (Python outer, Rust advancing), DevOps and CI/CD (Docker), Databases and Oracle (Oracle/SQL outer, Blood advancing), Systems and native (Rust outer, Blood close behind), and AI agent engineering (Agents/MCP).](assets/skills-progress-full.svg)
 
-## 🏗️ Architecture & Integrations
+## Current Stack
 
-🔀 **Middleware / EAI** — orchestration of commercial and logistics integrations between ERPs, supply systems, and store-floor systems, with documented flows, ADRs, and bounded contexts (DDD-lite)  <br>
-🌐 **REST APIs** — FastAPI as the standard for new services, with typed client generation from OpenAPI specs; authentication via Active Directory/LDAP  <br>
-📈 **Real-time dashboards** — logistics operations and job/lock monitoring (Chart.js, Alpine.js, Jinja2)  <br>
-🗃️ **Databases** — Oracle (production), SQLite (local analytics), query/view modeling for legacy systems  <br>
-🗺️ **Geoprocessing** — pipelines with open geographic data, spatial clustering, map rendering, and PDF generation  <br>
-🔌 **Third-party API integrations** — productivity/spreadsheet APIs, live currency exchange, geocoding  <br>
+- **Systems & Native:** Rust (`edition 2024`, Axum, Tokio, Clap, `libc`, Rune), Blood (`FFI`, C11 shims, Objective-C bridges), ODPI-C
+- **Backend & Data:** Python 3.14 (FastAPI, Polars, Pydantic, `oracledb`, `uv`, `ruff`, `ty`, `pytest`), Apache Airflow 3, Oracle SQL / PL-SQL, SQLite
+- **AI Engineering:** Claude Code, OpenCode, Antigravity, MCP (including native Blood stdio shims), multi-model fleet orchestration, `AGENTS.md` / `CLAUDE.md`
+- **Ops & Delivery:** Docker / Compose, GitLab CI, GitHub Actions (cross-platform builds & automated Homebrew/Scoop releases), structured observability (`tracing`, `loguru`)
 
-## 🚢 DevOps & Quality
+## Enterprise & Track Record
 
-🔁 **CI/CD** — GitLab CI (multiple environments: dev/qa/prod), GitHub Actions (cross-platform builds, automated releases)  <br>
-🐳 **Containers** — multi-stage Docker/Docker Compose, Apple's native `container` CLI on macOS, reverse proxy with per-environment certificates  <br>
-📦 **Packaging & distribution** — self-hosted Homebrew tap and Scoop bucket to distribute a cross-platform Rust CLI (macOS/Linux/Windows)  <br>
-✅ **Code quality** — Ruff, Pyright/mypy, pytest with coverage and parallelization (`pytest-xdist`), Rust unit tests  <br>
-🔍 **Observability** — structured logging (`tracing` in Rust, `loguru` in Python), job/lock monitoring dashboards  <br>
+- **20+ years in production engineering** (since 2004), combining hands-on architecture with technical leadership across **70+ delivered projects**.
+- **Retail, supply chain & ERP integration** — commercial/pricing middleware, replenishment & demand forecasting, distribution center dashboards, e-commerce marketplace connectors, POS & electronic shelf label automation, and self-service SQL reporting platforms, with systems from **2015, 2016, and 2019 still running in production today**.
 
-## 🤖 AI-assisted workflow
+<details>
+<summary>Full career timeline (2004–2026)</summary>
 
-💬 Daily use of **Claude Code** and **OpenCode** as part of my development process, with my own tools to measure and analyze that usage (hours, costs, tokens per model)  <br>
-📝 Agent-oriented documentation (`CLAUDE.md`, `AGENTS.md`, skills) in my own repositories to keep context consistent across sessions  <br>
+- **2004** — Java desktop automation and commercial Swing applications
+- **2006** — Web services in Python
+- **2011** — Joined GitHub
+- **2013** — Demand-forecasting and replenishment system for retail stores and distribution centers
+- **2014** — Adopted Docker and self-hosted GitLab CE
+- **2015** — Distribution-center BI reporting platform and public supplier delivery-scheduling portal (BPM/workflow) — *still in production*
+- **2016** — ERP ↔ e-commerce marketplace order integration — *still in production*
+- **2017** — Supervised linear-regression forecasting rolled out across all stores and warehouses
+- **2019** — Commercial, pricing, and logistics middleware bridging ERP, supply chain, and store-floor systems — *still in production*
+- **2020** — Started writing Rust
+- **2026 (Apr)** — Daily AI coding-agent workflows (Claude Code, OpenCode, Gemini CLI) and custom cost/token analytics
+- **2026 (Jul–Sep)** — Shipped cross-platform Rust CLI ([`dev-cli`](https://github.com/jarede/dev-cli)) and POSIX single-dep TUI ([`mini-tui`](https://github.com/jarede/mini-tui))
+- **2026 (Nov)** — Published [`jstack`](https://github.com/jarede/jstack) multi-harness agent skills and orchestration suite
+- **2026 (Dec)** — Published [`blood-odpi`](https://github.com/jarede/blood-odpi) native Oracle driver for Blood, native MCP/macOS/Android experiments, and 30+ compiler/stdlib repros upstream in [`anomalyco/blood`](https://github.com/anomalyco/blood)
 
-## 🖥️ Dev environment
-
-✏️ **Editor** — Neovim (LazyVim), configured for Python/Rust LSP workflows, custom colorscheme and status line  <br>
-🖲️ **Terminal** — tmux with a custom status bar (CPU/GPU/RAM), fish shell with functions/watchers for lint and tests  <br>
-🍏 **macOS** — native menu bar utility apps built with Swift/Cocoa, devcontainer tooling for remote/Linux dev  <br>
-
-## 🌱 Featured personal projects
-
-🛠️ [`dev-cli`](https://github.com/jarede/dev-cli) — Rust CLI ("swiss army knife"), a learning project with automated releases, a self-hosted Homebrew tap, and a Scoop bucket
+</details>
