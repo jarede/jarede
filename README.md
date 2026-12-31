@@ -49,7 +49,7 @@ Each axis is a tool-agnostic engineering capability; the outer marker shows the 
 - **2017** — Supervised linear-regression forecasting rolled out across all stores and warehouses
 - **2019** — Commercial, pricing, and logistics middleware bridging ERP, supply chain, and store-floor systems — *still in production*
 - **2020** — Started writing Rust
-- **2026 (Apr)** — Daily AI coding-agent workflows (Claude Code, OpenCode, Gemini CLI) and custom cost/token analytics
+- **2026 (Apr)** — Daily AI coding-agent workflows (Claude Code, OpenCode, Copilot CLI) and custom cost/token analytics
 - **2026 (Jul–Sep)** — Shipped cross-platform Rust CLI ([`dev-cli`](https://github.com/jarede/dev-cli)) and POSIX single-dep TUI ([`mini-tui`](https://github.com/jarede/mini-tui))
 - **2026 (Nov)** — Published [`jstack`](https://github.com/jarede/jstack) multi-harness agent skills and orchestration suite
 - **2026 (Dec)** — Published [`blood-odpi`](https://github.com/jarede/blood-odpi) native Oracle driver for Blood, native MCP/macOS/Android experiments, and 30+ compiler/stdlib repros upstream in [`anomalyco/blood`](https://github.com/anomalyco/blood)
