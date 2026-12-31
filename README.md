@@ -1,57 +1,80 @@
 # Jarede Silva
 
-Systems and backend engineer with 20+ years shipping production software — building native database drivers and tooling in **Blood** and **Rust**, multi-harness **AI coding-agent** workflows, and enterprise integration platforms.
-
-## Now (Dec 2026)
-
-- **Native Oracle driver for Blood** — building [`blood-odpi`](https://github.com/jarede/blood-odpi) (ODPI-C + thin C11 shim) with session pooling, full Oracle type coverage, effect-based telemetry, offline fake-ODPI-C tests, and reproducible benchmarks.
-- **Blood compiler & stdlib QA** — active community contributor to [`anomalyco/blood`](https://github.com/anomalyco/blood) with 30+ minimal reproductions and open compiler diagnostics/caching issues ([`#11892`](https://github.com/anomalyco/blood/issues/11892), [`#13414`](https://github.com/anomalyco/blood/issues/13414)).
-- **AI agent harnesses** — maintaining [`jstack`](https://github.com/jarede/jstack), a portable suite of skills, playbooks, multi-model routing, and formal-verification workflows (`TLA+` / `Lean 4`) for Claude Code, OpenCode, and Antigravity.
-- **Minimalist Rust tooling** — shipping cross-platform CLIs ([`dev-cli`](https://github.com/jarede/dev-cli)) and low-level terminal UIs ([`mini-tui`](https://github.com/jarede/mini-tui)).
+Systems and backend engineer shipping production software since 2004. I build native database and directory drivers in **[Blood](https://github.com/anomalyco/blood)**, minimalist tooling in **Rust**, multi-harness **AI coding-agent** workflows, and the data and integration platforms behind retail, supply-chain, and ERP operations.
 
 ## Selected Open-Source Work
 
-| Project | What it is | Highlights |
-|---|---|---|
-| **[`blood-odpi`](https://github.com/jarede/blood-odpi)** | Native Oracle client for the [Blood](https://github.com/anomalyco/blood) language via ODPI-C | **1.29× faster** wall time, **3.42× less CPU**, **2.65× less peak memory**, and **557 KB binary** vs. 32 MB `python-oracledb` thick venv; effect-based `OracleObserver`, offline test suite |
-| **[`mini-tui`](https://github.com/jarede/mini-tui)** | Minimal POSIX terminal UI in Rust | **1 dependency (`libc`)**, raw mode, scrollback redraw, Vim normal mode, `/run` SGR sidebar, **~1.7 ms** startup, **71 PTY screen-comparison tests** + fuzzer |
-| **[`jstack`](https://github.com/jarede/jstack)** | Agent skills, playbooks & multi-model harness | **30+ skills**, **24 principles**, **23 playbooks**, Orca plugin, multi-model review panels, and `TLA+`/`Lean 4` statechart checks for Claude Code, OpenCode & Antigravity |
-| **[`dev-cli`](https://github.com/jarede/dev-cli)** | Cross-platform Rust (`edition 2024`) ops & dev CLI | Automated macOS/Linux/Windows releases, self-hosted Homebrew tap & Scoop bucket, live Docker log TUI/web portal, AI token/cost stats, and multi-host `panorama` snapshots |
+Two native drivers for Blood built on one pattern: a thin typed Blood surface over an audited C library, loaded dynamically at runtime, observed without leaking data, and tested offline.
 
-## Capabilities & Active Stack
+```mermaid
+flowchart LR
+    App["Blood application"]
+    ODPI["blood-odpi<br/>Blood API + thin C11 shim"]
+    ODPIC["ODPI-C"]
+    IC["Oracle Instant Client<br/>libclntsh"]
+    ORA[("Oracle Database")]
+    LDAP["blood-ldap<br/>Blood API"]
+    LIBLDAP["OpenLDAP libldap<br/>dlopen · runtime loaded"]
+    DIR[("LDAPv3 directory")]
 
-Each axis is a tool-agnostic engineering capability; the outer marker shows the primary stack driving it today, and inner markers track active expansion in Rust and Blood.
+    App --> ODPI --> ODPIC --> IC --> ORA
+    App --> LDAP --> LIBLDAP --> DIR
+```
 
-![Hand-drawn-style engineering capabilities radar as of Dec 2026 with six axes: Backend and APIs (Python outer, Rust advancing), Systems integration (Python outer, Rust advancing), DevOps and CI/CD (Docker), Databases and Oracle (Oracle/SQL outer, Blood advancing), Systems and native (Rust outer, Blood close behind), and AI agent engineering (Agents/MCP).](assets/skills-progress-full.svg)
+### [`blood-odpi`](https://github.com/jarede/blood-odpi) — native Oracle driver for Blood
 
-## Current Stack
+Unofficial native Oracle database driver for Blood, built on [ODPI-C](https://oracle.github.io/odpi/) and a thin C11 shim.
 
-- **Systems & Native:** Rust (`edition 2024`, Axum, Tokio, Clap, `libc`, Rune), Blood (`FFI`, C11 shims, Objective-C bridges), ODPI-C
-- **Backend & Data:** Python 3.14 (FastAPI, Polars, Pydantic, `oracledb`, `uv`, `ruff`, `ty`, `pytest`), Apache Airflow 3, Oracle SQL / PL-SQL, SQLite
-- **AI Engineering:** Claude Code, OpenCode, Antigravity, MCP (including native Blood stdio shims), multi-model fleet orchestration, `AGENTS.md` / `CLAUDE.md`
-- **Ops & Delivery:** Docker / Compose, GitLab CI, GitHub Actions (cross-platform builds & automated Homebrew/Scoop releases), structured observability (`tracing`, `loguru`)
+- **Wire protocol delegated, not reimplemented.** TNS framing, authentication, TLS 1.3 / mTLS, and Native Network Encryption stay in Oracle Instant Client (`libclntsh`), loaded dynamically at runtime through ODPI-C with no build-time Oracle headers.
+- **Built for real application workloads.** Session pooling with health checks and session instrumentation; named and positional binds; bulk array DML with batch errors and row counts; PL/SQL `OUT` / `IN OUT` parameters and `SYS_REFCURSOR`; Oracle collections (`SYS.ODCINUMBERLIST`, `SYS.ODCIVARCHAR2LIST`); resizable `CLOB` / `NCLOB` / `BLOB`; and exact `NUMBER`, `DATE`, `TIMESTAMP`, and `INTERVAL` handling.
+- **Observable without leaking data.** Effect-based `OracleObserver` emits structured operation events with no SQL, bind values, or credentials, paired with a `SqlDb` adapter layer and bounded cursor streaming.
+- **Offline tests, reproducible benchmarks.** An offline fake-ODPI-C suite exercises the driver with no database. Reproducible benchmarks against the `python-oracledb` thick client on Oracle 19c ATP (1-way TLS) show ~1.3× faster wall time, ~3.4× less CPU, and ~2.6× less peak memory in a sub-megabyte native binary vs. a ~32 MB Python environment; methodology and current numbers stay in the repository.
 
-## Enterprise & Track Record
+### [`blood-ldap`](https://github.com/jarede/blood-ldap) — native LDAPv3 client for Blood
 
-- **20+ years in production engineering** (since 2004), combining hands-on architecture with technical leadership across **70+ delivered projects**.
-- **Retail, supply chain & ERP integration** — commercial/pricing middleware, replenishment & demand forecasting, distribution center dashboards, e-commerce marketplace connectors, POS & electronic shelf label automation, and self-service SQL reporting platforms, with systems from **2015, 2016, and 2019 still running in production today**.
+Unofficial native LDAPv3 client backed by [OpenLDAP](https://www.openldap.org/) (`libldap`), Apache-2.0 licensed.
+
+- **TLS stays in audited hands.** LDAPv3 wire framing, BER decoding, TLS / StartTLS, and certificate verification are delegated to distro-maintained `libldap` rather than a pre-alpha pure-Blood TLS stack.
+- **Zero build-time headers.** `libldap` is loaded dynamically at runtime via `dlopen` (`libldap.so.2` on Linux, `libldap.dylib` on macOS).
+- **Security-first defaults.** An RFC 4513 safeguard rejects empty bind DNs and empty passwords before `ldap_sasl_bind_s`, filter values are escaped (`escape_filter_value`), and TLS verification modes are explicit.
+- **Safe telemetry and offline tests.** Effect-based `LdapObserver` emits structured operation events without DNs, passwords, filters, URIs, or error messages, backed by an offline test suite.
+
+Other public tooling lives in [all repositories](https://github.com/jarede?tab=repositories).
+
+## Capabilities & Stack
+
+Four tool-agnostic domains and the representative stack behind each — no arbitrary proficiency scales, no version pins. Generated from [`assets/render_capability_map.py`](assets/render_capability_map.py).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/capability-map-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/capability-map-light.svg">
+  <img src="assets/capability-map-light.svg" width="830" alt="Capability stack across four durable domains. 01 Systems and Native FFI (Drivers, CLIs, terminal tooling; blood-odpi, blood-ldap, Rust CLIs): Blood (FFI, C11 shims, dlopen), Rust (CLIs, async, POSIX TUI), C11, ODPI-C, OpenLDAP libldap. 02 Backend and Data Engineering (Services, pipelines, SQL reporting; retail, supply-chain and ERP platforms): Python (FastAPI, Polars, Pydantic, oracledb), uv / ruff / pytest, Apache Airflow, Oracle SQL / PL-SQL, SQLite. 03 AI Agent Engineering (Multi-harness agent workflows; skills, playbooks and routing): Claude Code, OpenCode, Antigravity, MCP (incl. native stdio shims), Structured skills and playbooks, Multi-model orchestration. 04 Delivery and Operations (Builds, releases, observability; cross-platform releases and logs): Docker / Compose, GitLab CI, GitHub Actions (cross-platform releases), Structured observability.">
+</picture>
+
+## Engineering Defaults
+
+- **Delegate protocol and crypto risk** to audited C libraries (`libclntsh`, `libldap`) while keeping the language layer thin, typed, and inspectable.
+- **Resolve native dependencies at runtime** via ODPI-C and `dlopen`, avoiding vendor build headers and keeping binary footprints small.
+- **Make telemetry safe by construction** with effect-based observers that never carry SQL, binds, credentials, DNs, filters, or URIs.
+- **Test the full driver path offline** using fake native boundaries so CI needs no live database or directory server.
+
+## Track Record
+
+Production engineering since 2004, combining hands-on architecture with technical leadership across dozens of delivered systems in retail, supply chain, and ERP integration: commercial and pricing middleware, replenishment and demand forecasting, distribution-center analytics, e-commerce marketplace connectors, POS and electronic shelf-label automation, and self-service SQL reporting platforms. Core systems built in 2015, 2016, and 2019 remain in production.
 
 <details>
-<summary>Full career timeline (2004–2026)</summary>
+<summary><strong>Career timeline</strong></summary>
 
 - **2004** — Java desktop automation and commercial Swing applications
 - **2006** — Web services in Python
 - **2011** — Joined GitHub
 - **2013** — Demand-forecasting and replenishment system for retail stores and distribution centers
 - **2014** — Adopted Docker and self-hosted GitLab CE
-- **2015** — Distribution-center BI reporting platform and public supplier delivery-scheduling portal (BPM/workflow) — *still in production*
-- **2016** — ERP ↔ e-commerce marketplace order integration — *still in production*
-- **2017** — Supervised linear-regression forecasting rolled out across all stores and warehouses
-- **2019** — Commercial, pricing, and logistics middleware bridging ERP, supply chain, and store-floor systems — *still in production*
+- **2015** — Distribution-center BI reporting platform and public supplier delivery-scheduling portal *(still in production)*
+- **2016** — ERP ↔ e-commerce marketplace order integration *(still in production)*
+- **2017** — Supervised linear-regression forecasting across stores and warehouses
+- **2019** — Commercial, pricing, and logistics middleware bridging ERP, supply chain, and store-floor systems *(still in production)*
 - **2020** — Started writing Rust
-- **2026 (Apr)** — Daily AI coding-agent workflows (Claude Code, OpenCode, Copilot CLI) and custom cost/token analytics
-- **2026 (Jul–Sep)** — Shipped cross-platform Rust CLI ([`dev-cli`](https://github.com/jarede/dev-cli)) and POSIX single-dep TUI ([`mini-tui`](https://github.com/jarede/mini-tui))
-- **2026 (Nov)** — Published [`jstack`](https://github.com/jarede/jstack) multi-harness agent skills and orchestration suite
-- **2026 (Dec)** — Published [`blood-odpi`](https://github.com/jarede/blood-odpi) native Oracle driver for Blood, native MCP/macOS/Android experiments, and 30+ compiler/stdlib repros upstream in [`anomalyco/blood`](https://github.com/anomalyco/blood)
+- **2026** — Native FFI libraries and upstream compiler/stdlib bug reports in [Blood](https://github.com/anomalyco/blood); cross-platform Rust CLI and POSIX terminal tooling; daily multi-harness AI coding-agent workflows
 
 </details>
