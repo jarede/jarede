@@ -36,13 +36,6 @@ Four tool-agnostic domains and the representative stack behind each — no arbit
   <img src="assets/capability-map-light.svg" width="830" alt="Capability stack across four durable domains. 01 Systems and Native FFI (Drivers, CLIs, terminal tooling; blood-odpi, blood-ldap, Rust CLIs): Blood (FFI, C11 shims, dlopen), Rust (CLIs, async, POSIX TUI), C11, ODPI-C, OpenLDAP libldap. 02 Backend and Data Engineering (Services, pipelines, SQL reporting; retail, supply-chain and ERP platforms): Python (FastAPI, Polars, Pydantic, oracledb), uv / ruff / pytest, Apache Airflow, Oracle SQL / PL-SQL, SQLite. 03 AI Agent Engineering (Multi-harness agent workflows; skills, playbooks and routing): Claude Code, OpenCode, Antigravity, MCP (incl. native stdio shims), Structured skills and playbooks, Multi-model orchestration. 04 Delivery and Operations (Builds, releases, observability; cross-platform releases and logs): Docker / Compose, GitLab CI, GitHub Actions (cross-platform releases), Structured observability.">
 </picture>
 
-## Engineering Defaults
-
-- **Delegate protocol and crypto risk** to audited C libraries (`libclntsh`, `libldap`) while keeping the language layer thin, typed, and inspectable.
-- **Resolve native dependencies at runtime** via ODPI-C and `dlopen`, avoiding vendor build headers and keeping binary footprints small.
-- **Make telemetry safe by construction** with effect-based observers that never carry SQL, binds, credentials, DNs, filters, or URIs.
-- **Test the full driver path offline** using fake native boundaries so CI needs no live database or directory server.
-
 ## Track Record
 
 Production engineering since 2004, combining hands-on architecture with technical leadership across dozens of delivered systems in retail, supply chain, and ERP integration: commercial and pricing middleware, replenishment and demand forecasting, distribution-center analytics, e-commerce marketplace connectors, POS and electronic shelf-label automation, and self-service SQL reporting platforms. Core systems built in 2015, 2016, and 2019 remain in production.
