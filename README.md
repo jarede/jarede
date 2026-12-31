@@ -6,21 +6,6 @@ Systems and backend engineer shipping production software since 2004. I build na
 
 Two native drivers for Blood built on one pattern: a thin typed Blood surface over an audited C library, loaded dynamically at runtime, observed without leaking data, and tested offline.
 
-```mermaid
-flowchart LR
-    App["Blood application"]
-    ODPI["blood-odpi<br/>Blood API + thin C11 shim"]
-    ODPIC["ODPI-C"]
-    IC["Oracle Instant Client<br/>libclntsh"]
-    ORA[("Oracle Database")]
-    LDAP["blood-ldap<br/>Blood API"]
-    LIBLDAP["OpenLDAP libldap<br/>dlopen · runtime loaded"]
-    DIR[("LDAPv3 directory")]
-
-    App --> ODPI --> ODPIC --> IC --> ORA
-    App --> LDAP --> LIBLDAP --> DIR
-```
-
 ### [`blood-odpi`](https://github.com/jarede/blood-odpi) — native Oracle driver for Blood
 
 Unofficial native Oracle database driver for Blood, built on [ODPI-C](https://oracle.github.io/odpi/) and a thin C11 shim.
